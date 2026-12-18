@@ -8,6 +8,7 @@ from lib import (
     cores_por_categoria,
     load,
     numero,
+    periodo,
     rodape,
     titulo_categoria,
     top_categorias,
@@ -16,7 +17,8 @@ from lib import (
 st.title("Cota Parlamentar em dados")
 st.markdown(
     "Quanto, com quê e com quem os deputados federais gastam a "
-    "**Cota para o Exercício da Atividade Parlamentar (CEAP)**, de 2019 a 2025."
+    "**Cota para o Exercício da Atividade Parlamentar (CEAP)**, "
+    "de {} a {}.".format(*periodo())
 )
 
 mensal = load("gastos_mensais")
@@ -94,8 +96,10 @@ participacao = por_cat.iloc[0] / total
 st.markdown(
     f"**{titulo_categoria(por_cat.index[0])}** é a maior categoria: "
     f"{participacao:.0%} de tudo o que foi reembolsado no período. "
-    "No período completo, janeiro (recesso) é o mês mais baixo e dezembro o mais alto. "
-    "2020 é o ano mais baixo, com sessões remotas na pandemia."
+    "Em anos de eleição (2022 e 2026), a divulgação some entre junho e setembro. "
+    "Janeiro (recesso) é o mês mais baixo, e 2020 foi o ano completo mais barato, com "
+    "sessões remotas na pandemia. Os meses mais recentes ainda vão subir: as notas entram "
+    "no sistema da Câmara com algumas semanas de atraso."
 )
 
 # --- Categorias e UFs ------------------------------------------------------------------------

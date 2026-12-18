@@ -1,9 +1,10 @@
 # Cota Parlamentar em dados
 
 Pipeline de dados, análise e detecção de despesas atípicas na **Cota para o Exercício da
-Atividade Parlamentar (CEAP)** da Câmara dos Deputados, de 2019 a 2025.
+Atividade Parlamentar (CEAP)** da Câmara dos Deputados, de 2019 até hoje, com atualização
+automática toda semana.
 
-**1,55 milhão de despesas · 1.145 deputados · R$ 1,54 bilhão reembolsado**
+**1,69 milhão de despesas · 1.161 deputados · R$ 1,73 bilhão reembolsado** (dados de dezembro de 2026)
 
 **[Abrir o app](https://cotaparlamentar.streamlit.app/)**
 
@@ -13,20 +14,22 @@ Atividade Parlamentar (CEAP)** da Câmara dos Deputados, de 2019 a 2025.
 
 ## Principais achados
 
-- **Divulgação é um terço de tudo.** R$ 515 milhões (33%) foram para divulgação da atividade
+- **Divulgação é um terço de tudo.** R$ 590 milhões (34%) foram para divulgação da atividade
   parlamentar: impulsionamento em redes sociais, gráficas e agências. É mais que passagens
   aéreas e combustível somados.
-- **A divulgação some no período eleitoral.** Em 2022 ela cai de R$ 6 milhões por mês para
-  cerca de R$ 0,1 milhão entre junho e setembro e volta em outubro, depois da eleição.
-- **Fornecedores de um deputado só levam R$ 530 milhões.** São 37,6 mil empresas e pessoas que
-  receberam a cota de um único deputado em sete anos. Isso é comum em escritório e divulgação
+- **A divulgação some no período eleitoral, e o padrão se repete.** Em 2022 ela cai de R$ 6
+  milhões por mês para cerca de R$ 0,1 milhão entre junho e setembro. Em 2026 acontece o mesmo:
+  de R$ 12 milhões em maio para R$ 0,2 milhão em julho e agosto. Nos dois anos o gasto volta em
+  outubro, depois da eleição.
+- **Fornecedores de um deputado só levam R$ 599 milhões.** São 40,2 mil empresas e pessoas que
+  receberam a cota de um único deputado desde 2019. Isso é comum em escritório e divulgação
   local, mas é também onde se concentram as despesas mais atípicas.
 - **Mudança no sistema de passagens.** O gasto em passagens via RPA caiu de R$ 55 milhões
-  (2019) para menos de R$ 1 milhão (2025), enquanto o SIGEPA, sistema próprio da Câmara,
+  (2019) para R$ 0,2 milhão (2026), enquanto o SIGEPA, sistema próprio da Câmara,
   assumiu.
 - **Distância de Brasília pesa.** Deputados do Acre, Amapá e Roraima gastam em média mais de
-  R$ 42 mil por mês, contra R$ 35 mil da média geral. O teto da cota é maior para esses estados.
-- **2020 foi o ano mais barato** (R$ 173 milhões), com sessões remotas na pandemia.
+  R$ 41 mil por mês, contra R$ 35 mil da média geral. O teto da cota é maior para esses estados.
+- **2020 foi o ano completo mais barato** (R$ 173 milhões), com sessões remotas na pandemia.
 
 > **Atípico não é irregular.** O modelo aponta despesas que fogem do padrão para alguém ler a
 > nota fiscal. Muitas têm explicação legítima.
@@ -57,7 +60,7 @@ data/raw/*.parquet                      ref/*.parquet  (versionado, ~1 MB)
                    │  ceap anomalias   scikit-learn: Isolation Forest + regras explicáveis
                    ▼
               ml.anomalias
-                   │  ceap export      tabelas agregadas, ~12 MB
+                   │  ceap export      tabelas agregadas, ~13 MB
                    ▼
             app/data/*.parquet  ──►  Streamlit (6 páginas)
 ```
@@ -88,12 +91,13 @@ Outros comandos:
 ```bash
 make test                 # testes unitários
 make lint                 # ruff
-make ingest ANOS=2024     # só um ano
+make ingest ANOS=2024     # só um ano (o padrão é de 2019 até o ano atual)
 make tse                  # refaz os votos por município (baixa ~1 GB do TSE)
 ```
 
 Os votos por município ficam em `ref/` e vão para o Git, então `make all` não precisa baixar
-os arquivos do TSE. Só é preciso rodar `make tse` de novo depois de uma eleição.
+os arquivos do TSE. Rode `make tse` de novo depois de uma eleição ou quando um suplente
+assumir mandato, para ligar o novo deputado aos votos que recebeu.
 
 ## Estrutura
 

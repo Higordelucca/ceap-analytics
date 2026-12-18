@@ -1,8 +1,12 @@
 import streamlit as st
-from lib import brl_curto, meta, numero
+from lib import brl_curto, meta, numero, periodo
 
 st.title("Metodologia")
 m = meta()
+inicio, fim = periodo()
+n_despesas = numero(m.get("n_despesas", 0))
+n_deputados = numero(m.get("n_deputados", 0))
+total = brl_curto(m.get("valor_total", 0))
 
 st.markdown(
     f"""
@@ -10,8 +14,8 @@ st.markdown(
 
 Arquivos anuais da CEAP publicados em
 [dadosabertos.camara.leg.br](https://dadosabertos.camara.leg.br/swagger/api.html#staticfile),
-competências de **2019 a 2025**: {numero(m.get("n_despesas", 0))} despesas de
-{numero(m.get("n_deputados", 0))} deputados, somando {brl_curto(m.get("valor_total", 0))}.
+competências de **{inicio} a {fim}**, atualizadas toda semana:
+{n_despesas} despesas de {n_deputados} deputados, somando {total}.
 Gastos de lideranças partidárias ficam de fora das análises.
 
 Votos por município vêm do [Repositório de Dados Eleitorais do TSE](https://dadosabertos.tse.jus.br/),

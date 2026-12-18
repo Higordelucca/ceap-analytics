@@ -1,7 +1,7 @@
 [project]
 name = "ceap-analytics"
 version = "0.1.0"
-description = "Pipeline, análise e detecção de anomalias nos gastos da Cota Parlamentar (CEAP) da Câmara dos Deputados, 2019-2025."
+description = "Pipeline, análise e detecção de anomalias nos gastos da Cota Parlamentar (CEAP) da Câmara dos Deputados, de 2019 em diante."
 requires-python = ">=3.12"
 dependencies = [
     "duckdb>=1.1",

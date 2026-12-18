@@ -1,13 +1,14 @@
 .PHONY: install ingest tse transform anomalias export all app test lint clean
 
-ANOS ?= 2019-2025
+# Vazio usa o padrão do projeto: de 2019 até o ano atual.
+ANOS ?=
 DBT = cd dbt && uv run dbt
 
 install:
 	uv sync --all-extras
 
 ingest:
-	uv run ceap ingest --anos $(ANOS)
+	uv run ceap ingest $(if $(ANOS),--anos $(ANOS),)
 
 # Votos por município (TSE). Baixa ~1 GB e grava tabelas pequenas em ref/, que vão para o Git.
 # Só precisa rodar de novo depois de uma eleição.

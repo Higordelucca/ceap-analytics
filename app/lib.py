@@ -69,6 +69,14 @@ def meta() -> dict:
     return json.loads(path.read_text()) if path.exists() else {}
 
 
+def periodo() -> tuple[int, int]:
+    """Primeiro e último ano com despesas nos dados do app."""
+    m = meta()
+    if not m:
+        return 2019, 2019
+    return int(m["competencia_inicio"][:4]), int(m["competencia_fim"][:4])
+
+
 def brl(valor: float, casas: int = 0) -> str:
     """Formata em reais no padrão brasileiro: R$ 1.234.567."""
     s = f"{valor:,.{casas}f}"

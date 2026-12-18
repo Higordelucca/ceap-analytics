@@ -7,7 +7,7 @@ import logging
 
 
 def _parse_years(value: str) -> list[int]:
-    """Aceita ``2024``, ``2019-2025`` ou ``2019,2021,2023``."""
+    """Aceita ``2024``, ``2019-2026`` ou ``2019,2021,2023``."""
     years: list[int] = []
     for part in value.split(","):
         if "-" in part:
@@ -29,7 +29,7 @@ def main(argv: list[str] | None = None) -> None:
         "--anos",
         type=_parse_years,
         default=config.DEFAULT_YEARS,
-        help="Ex.: 2019-2025 (padrão) ou 2023,2024",
+        help="Ex.: 2023,2024 ou 2019-2024. Padrão: de 2019 até o ano atual",
     )
     p_ingest.add_argument("--forcar-download", action="store_true")
 

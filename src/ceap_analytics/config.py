@@ -1,5 +1,6 @@
 """Caminhos e constantes do projeto."""
 
+from datetime import date
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -9,7 +10,9 @@ RAW_DIR = DATA_DIR / "raw" / "despesas"
 DUCKDB_PATH = DATA_DIR / "ceap.duckdb"
 APP_DATA_DIR = PROJECT_ROOT / "app" / "data"
 
-DEFAULT_YEARS = list(range(2019, 2026))
+# De 2019 até o ano corrente, para a atualização semanal trazer as despesas novas.
+ANO_INICIAL = 2019
+DEFAULT_YEARS = list(range(ANO_INICIAL, date.today().year + 1))
 
 SOURCE_URL = "https://www.camara.leg.br/cotas/Ano-{year}.csv.zip"
 

@@ -1,6 +1,6 @@
 import plotly.graph_objects as go
 import streamlit as st
-from lib import AZUL, OUTROS, brl, brl_curto, load, numero, rodape
+from lib import AZUL, OUTROS, brl, brl_curto, load, numero, periodo, rodape
 
 st.title("Município")
 st.markdown(
@@ -8,6 +8,7 @@ st.markdown(
     "Votos do TSE nas eleições de 2018 (mandato 2019-2023) e 2022 (mandato 2023-2027)."
 )
 
+inicio, fim = periodo()
 municipios = load("municipios")
 votos = load("votos_municipio")
 deputados = load("deputados")
@@ -104,7 +105,7 @@ if not base.empty:
     gasto_base = base["valor_total"].sum()
     st.markdown(
         f"Os **{len(base)} deputados** com base em {nome_mun} gastaram juntos "
-        f"**{brl_curto(gasto_base)}** da cota entre 2019 e 2025, em média "
+        f"**{brl_curto(gasto_base)}** da cota entre {inicio} e {fim}, em média "
         f"**{brl(base['valor_medio_mensal'].mean())} por mês** cada."
     )
 
@@ -138,7 +139,9 @@ st.dataframe(
         "participacao_no_candidato": st.column_config.NumberColumn(
             "% do deputado", format="percent", help="Parte de todos os votos do deputado."
         ),
-        "valor_total": st.column_config.NumberColumn("Cota 2019-2025 (R$)", format="localized"),
+        "valor_total": st.column_config.NumberColumn(
+            f"Cota {inicio}-{fim} (R$)", format="localized"
+        ),
         "valor_medio_mensal": st.column_config.NumberColumn(
             "Média mensal (R$)", format="localized"
         ),
@@ -150,7 +153,7 @@ st.dataframe(
     },
 )
 st.caption(
-    "O gasto da cota é de todo o período 2019-2025, não só do mandato da eleição escolhida. "
+    f"O gasto da cota é de todo o período {inicio}-{fim}, não só do mandato da eleição escolhida. "
     "Atípico não é irregular: veja a página Despesas atípicas."
 )
 

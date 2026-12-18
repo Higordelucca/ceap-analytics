@@ -11,6 +11,7 @@ import hashlib
 import io
 import logging
 import zipfile
+from datetime import date
 from pathlib import Path
 
 import polars as pl
@@ -185,7 +186,9 @@ def write_parquet(df: pl.DataFrame, year: int, raw_dir: Path = config.RAW_DIR) -
 
 
 def ingest_year(year: int, force_download: bool = False) -> Path:
-    zip_path = download(year, force=force_download)
+    # O arquivo do ano corrente muda toda semana, então é sempre baixado de novo.
+    force = force_download or year == date.today().year
+    zip_path = download(year, force=force)
     df = clean(read_zip(zip_path), year)
     validate(df)
     out = write_parquet(df, year)
@@ -194,4 +197,19 @@ def ingest_year(year: int, force_download: bool = False) -> Path:
 
 
 def ingest(years: list[int], force_download: bool = False) -> list[Path]:
-    return [ingest_year(y, force_download=force_download) for y in years]
+    paths = []
+    ano_corrente = date.today().year
+    for year in years:
+        try:
+            paths.append(ingest_year(year, force_download=force_download))
+        except requests.HTTPError as exc:
+            # No começo de janeiro o arquivo do ano novo ainda não existe.
+            if (
+                year == ano_corrente
+                and exc.response is not None
+                and exc.response.status_code == 404
+            ):
+                log.warning("Arquivo de %d ainda não publicado, ano ignorado", year)
+                continue
+            raise
+    return paths
