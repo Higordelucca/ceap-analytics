@@ -1,0 +1,8 @@
+ceap:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      # Caminho relativo à pasta dbt/. Sobrescreva com CEAP_DUCKDB_PATH se precisar.
+      path: "{{ env_var('CEAP_DUCKDB_PATH', '../data/ceap.duckdb') }}"
+      threads: 4

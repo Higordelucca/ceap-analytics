@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: fct_despesas
+    description: Fato de despesas de deputados (sem lideranças), 2019 em diante.
+    columns:
+      - name: despesa_id
+        data_tests: [unique, not_null]
+      - name: deputado_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_deputados')
+                field: deputado_id
+      - name: valor_liquido
+        data_tests: [not_null]
+
+  - name: dim_deputados
+    description: Cadastro resumido de deputados que usaram a cota no período.
+    columns:
+      - name: deputado_id
+        data_tests: [unique, not_null]
+      - name: nome_parlamentar
+        data_tests: [not_null]
+
+  - name: dim_fornecedores
+    description: >
+      Fornecedores identificados por CNPJ. Fornecedores pessoa física aparecem com um
+      identificador pseudonimizado (PF-hash), sem o CPF.
+    columns:
+      - name: fornecedor_documento
+        data_tests: [unique, not_null]
+      - name: n_deputados
+        description: Quantos deputados diferentes pagaram esse fornecedor com a cota.
+
+  - name: agg_gastos_mensais
+    description: Gasto mensal por UF, partido e categoria.
+    columns:
+      - name: competencia
+        data_tests: [not_null]
+
+  - name: dim_municipios
+    description: Municípios com eleição para deputado federal registrada no TSE.
+    columns:
+      - name: municipio_chave
+        description: UF mais nome sem acento e sem pontuação, ex. SC-CRICIUMA.
+        data_tests: [unique, not_null]
+
+  - name: fct_votos_municipio
+    description: Votos para deputado federal por município, só de quem usou a cota.
+    columns:
+      - name: deputado_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_deputados')
+                field: deputado_id
+      - name: municipio_chave
+        data_tests: [not_null]

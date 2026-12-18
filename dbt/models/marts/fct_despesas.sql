@@ -1,0 +1,25 @@
+-- Fato principal: uma linha por despesa de deputado.
+select
+    despesa_id,
+    deputado_id,
+    nome_parlamentar,
+    uf,
+    partido,
+    categoria_id,
+    categoria,
+    fornecedor_documento,
+    fornecedor_nome,
+    fornecedor_tipo,
+    tipo_documento,
+    data_emissao,
+    competencia,
+    ano,
+    mes,
+    valor_documento,
+    valor_glosa,
+    valor_liquido,
+    emitida_fim_de_semana,
+    data_inconsistente,
+    is_estorno,
+    url_documento
+from {{ ref('int_despesas_deputados') }}

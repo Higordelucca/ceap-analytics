@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_despesas
+    description: Despesas da CEAP com rótulos legíveis. Inclui lideranças partidárias.
+    columns:
+      - name: despesa_id
+        description: Chave estável no formato ano-linha do arquivo oficial.
+        data_tests: [unique, not_null]
+      - name: categoria
+        data_tests: [not_null]
+      - name: competencia
+        description: Primeiro dia do mês de competência da despesa.
+        data_tests: [not_null]
+      - name: valor_liquido
+        description: Valor efetivamente reembolsado (documento menos glosa). Pode ser negativo em estornos.
+        data_tests: [not_null]
+      - name: fornecedor_tipo
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["PF", "PJ", "Outro"]
+      - name: tipo_documento
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Nota fiscal", "Recibo", "Despesa no exterior", "Nota fiscal eletrônica", "Outro"]

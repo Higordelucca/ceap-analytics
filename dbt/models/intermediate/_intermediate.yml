@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: int_despesas_deputados
+    description: Despesas de deputados com flags de qualidade e de calendário.
+    columns:
+      - name: despesa_id
+        data_tests: [unique, not_null]
+      - name: deputado_id
+        data_tests: [not_null]
+      - name: data_inconsistente
+        description: Data de emissão ausente ou a mais de 12 meses da competência.
+
+  - name: int_deputado_cpf
+    description: Um hash de CPF por deputado.
+    columns:
+      - name: deputado_id
+        data_tests: [unique, not_null]
+      - name: deputado_cpf_hash
+        data_tests: [unique, not_null]
