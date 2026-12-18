@@ -9,7 +9,7 @@ Atividade Parlamentar (CEAP)** da Câmara dos Deputados, de 2019 a 2025.
 
 [![CI](https://github.com/Higordelucca/ceap-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/Higordelucca/ceap-analytics/actions/workflows/ci.yml)
 
-![Visão geral do app](docs/visao-geral.jpg)
+![Página Município do app, com Criciúma selecionada](docs/municipio.jpg)
 
 ## Principais achados
 
