@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from datetime import date
 from pathlib import Path
 
 import pandas as pd
@@ -142,11 +143,30 @@ def agrupar_outras(serie: pd.Series, manter: list[str]) -> pd.Series:
     return serie.where(serie.isin(manter), "Outras")
 
 
+AUTOR = "Higor Vitali De Lucca"
+REPO = "https://github.com/Higordelucca/ceap-analytics"
+
+
 def rodape() -> None:
     m = meta()
     if m:
         st.caption(
-            f"Fonte: Dados Abertos da Câmara dos Deputados (CEAP). "
+            f"Fonte: Dados Abertos da Câmara dos Deputados (CEAP) e do TSE. "
             f"Competências {m['competencia_inicio'][:7]} a {m['competencia_fim'][:7]}. "
             f"Dados gerados em {m['gerado_em'][:10]}."
         )
+    direitos()
+
+
+def direitos() -> None:
+    """Autoria, licença e aviso de independência, no fim de todas as páginas."""
+    ano = date.today().year
+    anos = "2026" if ano == 2026 else f"2026-{ano}"
+    licenca = f"[licença MIT]({REPO}/blob/main/LICENSE)"
+    st.divider()
+    st.caption(
+        f"© {anos} {AUTOR} · Código aberto sob a {licenca} · [Código-fonte]({REPO})  \n"
+        "Projeto independente, sem vínculo com a Câmara dos Deputados nem com o TSE. "
+        "Os dados são públicos e foram reorganizados sem alterar valores. "
+        "Despesa atípica não significa irregularidade."
+    )

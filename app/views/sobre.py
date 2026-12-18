@@ -1,5 +1,5 @@
 import streamlit as st
-from lib import brl_curto, meta, numero, periodo
+from lib import AUTOR, REPO, brl_curto, direitos, meta, numero, periodo
 
 st.title("Metodologia")
 m = meta()
@@ -71,3 +71,19 @@ As regras acima traduzem o resultado em motivos legíveis.
   "base eleitoral" é a cidade que deu 5% ou mais de todos os votos do deputado.
 """
 )
+
+st.markdown(
+    f"""
+### Licença e uso
+
+- **Código:** © {AUTOR}, sob a [licença MIT]({REPO}/blob/main/LICENSE). Pode ser usado, copiado e
+  modificado, desde que o aviso de copyright e a licença sejam mantidos.
+- **Dados:** são dados abertos publicados pela Câmara dos Deputados e pelo TSE. Ao reutilizar,
+  cite as fontes originais.
+- **Independência:** projeto pessoal, sem vínculo com a Câmara dos Deputados, o TSE ou partidos.
+- **Responsabilidade:** os números refletem o que os órgãos publicam. Despesa atípica não é
+  acusação de irregularidade; confira sempre a nota fiscal original.
+"""
+)
+
+direitos()

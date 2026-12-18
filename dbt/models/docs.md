@@ -29,6 +29,9 @@ Use o botão de linhagem (canto inferior direito) para ver o caminho das fontes 
 
 Código: [github.com/Higordelucca/ceap-analytics](https://github.com/Higordelucca/ceap-analytics) ·
 App: [cotaparlamentar.streamlit.app](https://cotaparlamentar.streamlit.app/)
+
+© 2026 Higor Vitali De Lucca · código sob a licença MIT · projeto independente, sem vínculo com
+a Câmara dos Deputados nem com o TSE.
 {% enddocs %}
 
 {% docs despesa_id %}

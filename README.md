@@ -146,3 +146,9 @@ notas do topo da lista.
   nas eleições de 2018 e 2022.
 
 Todos os dados são públicos.
+
+## Licença
+
+Código © 2026 Higor Vitali De Lucca, sob a [licença MIT](LICENSE). Os dados são públicos,
+publicados pela Câmara dos Deputados e pelo TSE; ao reutilizar, cite as fontes originais.
+Projeto independente, sem vínculo com a Câmara dos Deputados, o TSE ou partidos.
