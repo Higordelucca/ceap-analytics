@@ -1,0 +1,52 @@
+name: Documentação dbt
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "dbt/**"
+      - "ref/**"
+      - "src/**"
+      - ".github/workflows/docs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --all-extras
+      # O catálogo lê os tipos das colunas no banco, então o pipeline precisa rodar antes.
+      - run: make ingest
+      - run: make transform
+      - name: Gerar documentação estática
+        run: |
+          cd dbt
+          uv run dbt docs generate --profiles-dir . --static
+          mkdir -p ../_site
+          cp target/static_index.html ../_site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publicar:
+    needs: gerar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

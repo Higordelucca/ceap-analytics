@@ -8,6 +8,8 @@ automática toda semana.
 
 **[Abrir o app](https://cotaparlamentar.streamlit.app/)**
 
+**[Abrir a documentação dos dados](https://higordelucca.github.io/ceap-analytics/)** (catálogo e linhagem do dbt)
+
 [![CI](https://github.com/Higordelucca/ceap-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/Higordelucca/ceap-analytics/actions/workflows/ci.yml)
 
 ![Página Município do app, com Criciúma selecionada](docs/municipio.jpg)
@@ -54,7 +56,7 @@ Câmara (ZIP anual)                      TSE (votação por município, 2018 e 2
 data/raw/*.parquet                      ref/*.parquet  (versionado, ~1 MB)
    │                                       │
    └───────────────┬───────────────────────┘
-                   │  dbt build   DuckDB: staging → intermediate → marts, 31 testes
+                   │  dbt build   DuckDB: staging → intermediate → marts, 34 testes
                    ▼
             data/ceap.duckdb
                    │  ceap anomalias   scikit-learn: Isolation Forest + regras explicáveis
@@ -73,6 +75,7 @@ data/raw/*.parquet                      ref/*.parquet  (versionado, ~1 MB)
 | Eleições | TSE, DuckDB | votos por município ligados ao deputado pelo hash do CPF |
 | Modelo | scikit-learn | score determinístico (seed fixa) com motivos em português |
 | App | Streamlit, Plotly | lê só agregados leves, roda no plano gratuito |
+| Documentação | dbt docs, GitHub Pages | catálogo de tabelas e colunas e diagrama de linhagem, publicados a cada push |
 | CI | GitHub Actions | lint, testes e pipeline de ponta a ponta a cada push |
 | Atualização | GitHub Actions | pipeline completo toda segunda-feira, com commit dos dados do app |
 
@@ -93,6 +96,7 @@ make test                 # testes unitários
 make lint                 # ruff
 make ingest ANOS=2024     # só um ano (o padrão é de 2019 até o ano atual)
 make tse                  # refaz os votos por município (baixa ~1 GB do TSE)
+make docs                 # documentação do dbt com catálogo e linhagem
 ```
 
 Os votos por município ficam em `ref/` e vão para o Git, então `make all` não precisa baixar

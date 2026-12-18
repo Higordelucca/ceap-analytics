@@ -1,0 +1,7 @@
+version: 2
+
+data_tests:
+  - name: assert_total_preservado
+    description: O total reembolsado é igual em stg_despesas (só deputados), fct_despesas e agg_gastos_mensais.
+  - name: assert_votos_unicos
+    description: fct_votos_municipio tem um registro por eleição, município e deputado.

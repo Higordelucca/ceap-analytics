@@ -1,4 +1,4 @@
-.PHONY: install ingest tse transform anomalias export all app test lint clean
+.PHONY: install ingest tse transform docs anomalias export all app test lint clean
 
 # Vazio usa o padrão do projeto: de 2019 até o ano atual.
 ANOS ?=
@@ -17,6 +17,10 @@ tse:
 
 transform:
 	$(DBT) build --profiles-dir .
+
+# Documentação do dbt (catálogo e linhagem) em http://localhost:8080
+docs:
+	$(DBT) docs generate --profiles-dir . && cd dbt && uv run dbt docs serve --profiles-dir .
 
 anomalias:
 	uv run ceap anomalias

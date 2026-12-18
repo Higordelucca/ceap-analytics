@@ -2,59 +2,182 @@ version: 2
 
 models:
   - name: fct_despesas
-    description: Fato de despesas de deputados (sem lideranças), 2019 em diante.
+    description: Fato de despesas de deputados (sem lideranças), uma linha por despesa.
     columns:
       - name: despesa_id
+        description: '{{ doc("despesa_id") }}'
         data_tests: [unique, not_null]
       - name: deputado_id
+        description: '{{ doc("deputado_id") }}'
         data_tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('dim_deputados')
                 field: deputado_id
+      - name: nome_parlamentar
+        description: '{{ doc("nome_parlamentar") }}'
+      - name: uf
+        description: '{{ doc("uf") }}'
+      - name: partido
+        description: '{{ doc("partido") }}'
+      - name: categoria_id
+        description: '{{ doc("categoria_id") }}'
+      - name: categoria
+        description: '{{ doc("categoria") }}'
+      - name: fornecedor_documento
+        description: '{{ doc("fornecedor_documento") }}'
+      - name: fornecedor_nome
+        description: '{{ doc("fornecedor_nome") }}'
+      - name: fornecedor_tipo
+        description: '{{ doc("fornecedor_tipo") }}'
+      - name: tipo_documento
+        description: '{{ doc("tipo_documento") }}'
+      - name: data_emissao
+        description: '{{ doc("data_emissao") }}'
+      - name: competencia
+        description: '{{ doc("competencia") }}'
+      - name: ano
+        description: '{{ doc("ano") }}'
+      - name: mes
+        description: '{{ doc("mes") }}'
+      - name: valor_documento
+        description: '{{ doc("valor_documento") }}'
+      - name: valor_glosa
+        description: '{{ doc("valor_glosa") }}'
       - name: valor_liquido
+        description: '{{ doc("valor_liquido") }}'
         data_tests: [not_null]
+      - name: emitida_fim_de_semana
+        description: Nota emitida em sábado ou domingo.
+      - name: data_inconsistente
+        description: Data de emissão ausente ou a mais de 12 meses da competência.
+      - name: is_estorno
+        description: Valor líquido negativo (estorno ou compensação).
+      - name: url_documento
+        description: '{{ doc("url_documento") }}'
 
   - name: dim_deputados
-    description: Cadastro resumido de deputados que usaram a cota no período.
+    description: >
+      Um deputado por linha, só quem usou a cota no período. Nome, UF e partido vêm da despesa
+      mais recente.
     columns:
       - name: deputado_id
+        description: '{{ doc("deputado_id") }}'
         data_tests: [unique, not_null]
       - name: nome_parlamentar
+        description: '{{ doc("nome_parlamentar") }}'
         data_tests: [not_null]
+      - name: uf
+        description: UF da despesa mais recente.
+      - name: partido
+        description: Partido da despesa mais recente.
+      - name: n_despesas
+        description: '{{ doc("n_despesas") }}'
+      - name: valor_total
+        description: '{{ doc("valor_total") }}'
+      - name: meses_com_gasto
+        description: Quantidade de meses de competência com pelo menos uma despesa.
+      - name: valor_medio_mensal
+        description: Valor total dividido pelos meses com gasto. Compara deputados com mandatos de tamanhos diferentes.
+      - name: primeira_competencia
+        description: Primeiro mês com despesa.
+      - name: ultima_competencia
+        description: Último mês com despesa.
+      - name: n_partidos
+        description: Quantos partidos diferentes aparecem nas despesas do deputado.
+      - name: url_foto
+        description: Foto oficial no site da Câmara.
+      - name: url_perfil
+        description: Página do deputado no site da Câmara.
 
   - name: dim_fornecedores
-    description: >
-      Fornecedores identificados por CNPJ. Fornecedores pessoa física aparecem com um
-      identificador pseudonimizado (PF-hash), sem o CPF.
+    description: Um fornecedor por documento (CNPJ ou identificador PF), com totais recebidos.
     columns:
       - name: fornecedor_documento
+        description: '{{ doc("fornecedor_documento") }}'
         data_tests: [unique, not_null]
+      - name: fornecedor_nome
+        description: Nome mais usado nas notas desse documento.
+      - name: fornecedor_tipo
+        description: '{{ doc("fornecedor_tipo") }}'
+      - name: categoria_principal
+        description: Categoria em que o fornecedor recebeu mais dinheiro.
+      - name: n_despesas
+        description: '{{ doc("n_despesas") }}'
       - name: n_deputados
         description: Quantos deputados diferentes pagaram esse fornecedor com a cota.
+      - name: valor_total
+        description: '{{ doc("valor_total") }}'
+      - name: primeira_competencia
+        description: Primeiro mês com despesa desse fornecedor.
+      - name: ultima_competencia
+        description: Último mês com despesa desse fornecedor.
 
   - name: agg_gastos_mensais
-    description: Gasto mensal por UF, partido e categoria.
+    description: Gasto mensal por UF, partido e categoria. Base das séries temporais do app.
     columns:
       - name: competencia
+        description: '{{ doc("competencia") }}'
         data_tests: [not_null]
+      - name: ano
+        description: '{{ doc("ano") }}'
+      - name: mes
+        description: '{{ doc("mes") }}'
+      - name: uf
+        description: '{{ doc("uf") }}'
+      - name: partido
+        description: '{{ doc("partido") }}'
+      - name: categoria
+        description: '{{ doc("categoria") }}'
+      - name: n_despesas
+        description: '{{ doc("n_despesas") }}'
+      - name: n_deputados
+        description: '{{ doc("n_deputados") }}'
+      - name: valor_total
+        description: '{{ doc("valor_total") }}'
 
   - name: dim_municipios
     description: Municípios com eleição para deputado federal registrada no TSE.
     columns:
       - name: municipio_chave
-        description: UF mais nome sem acento e sem pontuação, ex. SC-CRICIUMA.
+        description: '{{ doc("municipio_chave") }}'
         data_tests: [unique, not_null]
+      - name: uf
+        description: UF do município.
+      - name: municipio_nome
+        description: '{{ doc("municipio_nome") }}'
+      - name: n_deputados_votados
+        description: Quantos deputados da cota receberam votos no município, somando as duas eleições.
 
   - name: fct_votos_municipio
-    description: Votos para deputado federal por município, só de quem usou a cota.
+    description: Votos para deputado federal por eleição e município, só de quem usou a cota.
     columns:
+      - name: ano_eleicao
+        description: '{{ doc("ano_eleicao") }}'
+      - name: municipio_chave
+        description: '{{ doc("municipio_chave") }}'
+        data_tests: [not_null]
+      - name: uf
+        description: UF do município.
       - name: deputado_id
+        description: '{{ doc("deputado_id") }}'
         data_tests:
           - relationships:
               arguments:
                 to: ref('dim_deputados')
                 field: deputado_id
-      - name: municipio_chave
-        data_tests: [not_null]
+      - name: nome_urna
+        description: '{{ doc("nome_urna") }}'
+      - name: partido_eleicao
+        description: '{{ doc("partido_eleicao") }}'
+      - name: situacao_eleicao
+        description: '{{ doc("situacao_eleicao") }}'
+      - name: votos
+        description: '{{ doc("votos") }}'
+      - name: votos_total_municipio
+        description: '{{ doc("votos_total") }}'
+      - name: participacao_no_municipio
+        description: Parte dos votos do município para deputado federal que foi para este deputado (0 a 1).
+      - name: participacao_no_candidato
+        description: Parte de todos os votos do deputado que veio deste município (0 a 1). Acima de 0,05 o app considera a cidade base eleitoral.

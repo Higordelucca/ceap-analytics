@@ -2,19 +2,83 @@ version: 2
 
 models:
   - name: int_despesas_deputados
-    description: Despesas de deputados com flags de qualidade e de calendário.
+    description: >
+      Despesas de deputados (sem lideranças) com flags de calendário e de qualidade usadas pelo
+      fato e pelo modelo de anomalias. Tem as colunas de `stg_despesas` mais as flags abaixo.
     columns:
       - name: despesa_id
+        description: '{{ doc("despesa_id") }}'
         data_tests: [unique, not_null]
       - name: deputado_id
+        description: '{{ doc("deputado_id") }}'
         data_tests: [not_null]
+      - name: deputado_cpf_hash
+        description: '{{ doc("deputado_cpf_hash") }}'
+      - name: is_lideranca
+        description: "Verdadeiro quando a despesa é de uma liderança partidária, não de um deputado."
+      - name: nome_parlamentar
+        description: '{{ doc("nome_parlamentar") }}'
+      - name: uf
+        description: '{{ doc("uf") }}'
+      - name: partido
+        description: '{{ doc("partido") }}'
+      - name: legislatura
+        description: "Ano de início da legislatura (2019 ou 2023)."
+      - name: categoria_id
+        description: '{{ doc("categoria_id") }}'
+      - name: categoria
+        description: '{{ doc("categoria") }}'
+      - name: especificacao
+        description: "Detalhe da subcota, quando existe (ex.: tipo de combustível)."
+      - name: fornecedor_nome
+        description: '{{ doc("fornecedor_nome") }}'
+      - name: fornecedor_documento
+        description: '{{ doc("fornecedor_documento") }}'
+      - name: fornecedor_tipo
+        description: '{{ doc("fornecedor_tipo") }}'
+      - name: numero_documento
+        description: "Número do comprovante informado pelo deputado."
+      - name: tipo_documento_id
+        description: "Código do tipo de comprovante na Câmara (`indTipoDocumento`)."
+      - name: tipo_documento
+        description: '{{ doc("tipo_documento") }}'
+      - name: data_emissao
+        description: '{{ doc("data_emissao") }}'
+      - name: competencia
+        description: '{{ doc("competencia") }}'
+      - name: ano
+        description: '{{ doc("ano") }}'
+      - name: mes
+        description: '{{ doc("mes") }}'
+      - name: valor_documento
+        description: '{{ doc("valor_documento") }}'
+      - name: valor_glosa
+        description: '{{ doc("valor_glosa") }}'
+      - name: valor_liquido
+        description: '{{ doc("valor_liquido") }}'
+      - name: valor_restituicao
+        description: "Valor devolvido pelo deputado à Câmara, em reais."
+      - name: parcela
+        description: "Número da parcela, para despesas pagas em parcelas."
+      - name: trecho
+        description: "Trecho da viagem, em despesas de passagem."
+      - name: documento_id
+        description: "Identificador do comprovante na Câmara (`ideDocumento`). Não é único."
+      - name: url_documento
+        description: '{{ doc("url_documento") }}'
+      - name: emitida_fim_de_semana
+        description: Nota emitida em sábado ou domingo.
       - name: data_inconsistente
         description: Data de emissão ausente ou a mais de 12 meses da competência.
+      - name: is_estorno
+        description: Valor líquido negativo (estorno ou compensação).
 
   - name: int_deputado_cpf
-    description: Um hash de CPF por deputado.
+    description: Ponte entre o id da Câmara e o hash do CPF, usada para cruzar com o TSE.
     columns:
       - name: deputado_id
+        description: '{{ doc("deputado_id") }}'
         data_tests: [unique, not_null]
       - name: deputado_cpf_hash
+        description: '{{ doc("deputado_cpf_hash") }}'
         data_tests: [unique, not_null]

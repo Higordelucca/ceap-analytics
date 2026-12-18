@@ -2,12 +2,15 @@ version: 2
 
 sources:
   - name: camara
-    description: Arquivos anuais da CEAP já limpos pela etapa de ingestão (Parquet).
+    description: Arquivos anuais da CEAP já limpos e validados pela etapa de ingestão (Parquet).
     meta:
       external_location: "read_parquet('{{ env_var('CEAP_RAW_GLOB', '../data/raw/despesas/*/*.parquet') }}', hive_partitioning = false)"
     tables:
       - name: despesas
-        description: Uma linha por despesa reembolsada pela cota, como publicada pela Câmara.
+        description: >
+          Uma linha por despesa reembolsada pela cota, como publicada pela Câmara em
+          https://www.camara.leg.br/cotas/Ano-AAAA.csv.zip. CPF do deputado só como hash; nome
+          de passageiros removido.
 
   - name: referencia
     description: Tabelas pequenas versionadas em ref/, geradas a partir dos arquivos do TSE.
@@ -17,6 +20,6 @@ sources:
         meta:
           external_location: "read_parquet('{{ env_var('CEAP_REF_DIR', '../ref') }}/tse_votos_municipio.parquet')"
       - name: tse_votos_total_municipio
-        description: Total de votos nominais para deputado federal por município.
+        description: Total de votos nominais válidos para deputado federal por município.
         meta:
           external_location: "read_parquet('{{ env_var('CEAP_REF_DIR', '../ref') }}/tse_votos_total_municipio.parquet')"
