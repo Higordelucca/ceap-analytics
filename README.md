@@ -5,6 +5,10 @@ Atividade Parlamentar (CEAP)** da Câmara dos Deputados, de 2019 a 2025.
 
 **1,55 milhão de despesas · 1.145 deputados · R$ 1,54 bilhão reembolsado**
 
+**[Abrir o app](https://cotaparlamentar.streamlit.app/)**
+
+[![CI](https://github.com/Higordelucca/ceap-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/Higordelucca/ceap-analytics/actions/workflows/ci.yml)
+
 ![Visão geral do app](docs/visao-geral.jpg)
 
 ## Principais achados
