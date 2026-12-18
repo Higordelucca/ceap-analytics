@@ -46,7 +46,6 @@ pio.templates["ceap"] = go.layout.Template(
 pio.templates.default = "plotly_white+ceap"
 
 
-@st.cache_data
 def load(name: str) -> pd.DataFrame:
     path = DATA_DIR / f"{name}.parquet"
     if not path.exists():
@@ -54,6 +53,13 @@ def load(name: str) -> pd.DataFrame:
             f"Arquivo `{path.name}` não encontrado. Rode `make all` para gerar os dados do app."
         )
         st.stop()
+    # A data de modificação entra na chave do cache: quando a atualização semanal troca o
+    # arquivo, o app lê a versão nova sem precisar reiniciar.
+    return _ler(path, path.stat().st_mtime)
+
+
+@st.cache_data
+def _ler(path: Path, mtime: float) -> pd.DataFrame:  # noqa: ARG001 (só entra na chave do cache)
     df = pd.read_parquet(path)
     valores = [c for c in df.columns if c.startswith("valor")]
     df[valores] = df[valores].round(2)
@@ -63,7 +69,6 @@ def load(name: str) -> pd.DataFrame:
     return df
 
 
-@st.cache_data
 def meta() -> dict:
     path = DATA_DIR / "meta.json"
     return json.loads(path.read_text()) if path.exists() else {}
@@ -127,7 +132,6 @@ def cores_por_categoria(categorias_ordenadas: list[str], max_series: int = 6) ->
     return cores
 
 
-@st.cache_data
 def top_categorias(n: int = 6) -> list[str]:
     """As N maiores categorias do período todo. Cor fixa por categoria em todas as páginas."""
     m = load("gastos_mensais")
